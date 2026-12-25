@@ -234,9 +234,37 @@ export default function App() {
               improve the quality and efficiency of my work.
             </h2>
             <div className="fade flex gap-2 mt-4" style={{ opacity: "0%" }}>
-              <Btn>
-                <p>My Project</p>
-              </Btn>
+              <button
+                type="button"
+                className="flex items-center gap-2 py-2 text-gray-400 text-2xl hover:text-accent transition-colors duration-200 cursor-pointer"
+                onClick={() => {
+                  const reduced = window.matchMedia(
+                    "(prefers-reduced-motion: reduce)",
+                  ).matches;
+                  document
+                    .getElementById("project")
+                    ?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+                }}
+              >
+                Scroll down to see my project
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  className="text-primary "
+                >
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M12 5v14m-6-6l6 6l6-6"
+                  />
+                </svg>
+              </button>
             </div>
           </div>
           <div
@@ -252,7 +280,10 @@ export default function App() {
           </div>
         </div>
       </div>
-      <div className="flex prjk-contaier justify-center items-center min-h-screen px-5">
+      <div
+        id="project"
+        className="flex prjk-contaier justify-center items-center min-h-screen px-5 pt-16 lg:pt-0"
+      >
         <div className="w-full">
           <div className="my-6">
             <h3
@@ -290,11 +321,12 @@ export default function App() {
         </div>
       </div>
       <div className="flex justify-center gap-8 items-center min-h-screen px-5 pt-16 pb-32 lg:pb-16">
-        <div className="flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-16 lg:gap-8 w-full max-w-6xl">
+        <div className="flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-8 w-full max-w-6xl">
           <ContactCard />
-          <div className="flex justify-center items-center w-full max-w-2xl">
+          <div className="flex w-full max-w-md lg:max-w-2xl">
             <form
-              className="relative w-full"
+              className="fade-up-form relative w-full p-8 border border-primary rounded-lg"
+              style={{ opacity: "0%", translate: "0 100px" }}
               onSubmit={(e) => {
                 e.preventDefault();
                 const nativeEvent = e.nativeEvent as SubmitEvent & {
@@ -307,11 +339,8 @@ export default function App() {
               <div className="loader hidden absolute inset-0 content-center">
                 <Loader />
               </div>
-              <div className="form-cont flex justify-center items-center flex-col gap-4">
-                <h4
-                  className="fade-up-form text-3xl font-bold text-center mb-4"
-                  style={{ opacity: "0%", translate: "0 100px" }}
-                >
+              <div className="form-cont flex flex-col gap-4 h-full">
+                <h4 className="text-2xl font-bold text-center mb-2">
                   Send Me A Message
                 </h4>
                 <Input
@@ -333,11 +362,7 @@ export default function App() {
                   value={message}
                   onChange={setMessage}
                 />
-                <Btn
-                  type="submit"
-                  style={{ opacity: "0%", translate: "0 100px" }}
-                  className="fade-up-form"
-                >
+                <Btn type="submit" className="min-w-full">
                   Submit
                 </Btn>
               </div>

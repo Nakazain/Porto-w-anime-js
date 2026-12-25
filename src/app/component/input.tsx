@@ -6,6 +6,9 @@ type InputProps = {
   onChange: (val: string) => void;
 };
 
+const fieldClass =
+  "w-full px-4 py-3 text-base bg-neutral-900/50 rounded-lg border border-primary/50 outline-none transition-colors duration-200 hover:border-primary focus:border-accent focus:ring-1 focus:ring-accent user-invalid:border-red-500";
+
 export default function Input({
   text,
   type = "text",
@@ -13,34 +16,24 @@ export default function Input({
   onChange,
 }: InputProps) {
   return (
-    <div
-      className="fade-up-form w-full relative flex rounded-xl"
-      style={{ opacity: "0%", translate: "0 100px" }}
-    >
+    <label className={`flex flex-col gap-2 ${textarea ? "flex-1" : ""}`}>
+      <span className="text-xs font-medium uppercase tracking-wider">
+        {text}
+      </span>
       {textarea ? (
         <textarea
-          placeholder=" "
           required
-          className="peer w-full min-h-24 bg-transparent outline-none px-4 py-2 text-base rounded-lg border border-primary focus:shadow-md"
-          id="address"
+          className={`${fieldClass} flex-1 min-h-32 lg:min-h-20 resize-none`}
           onChange={(e) => onChange(e.target.value)}
         />
       ) : (
         <input
-          placeholder=" "
           required
-          className="peer w-full h-12 bg-transparent outline-none px-4 text-base rounded-lg border border-primary focus:shadow-md"
-          id="address"
+          className={fieldClass}
           type={type}
           onChange={(e) => onChange(e.target.value)}
         />
       )}
-      <label
-        className="absolute top-1/2 -translate-y-1/2 bg-neutral-950 left-4 px-2 peer-focus:top-0 peer-focus:left-3 font-light text-base peer-focus:text-sm peer-focus:text-primary peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-base peer-placeholder-shown:text-neutral-500 peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:left-3 peer-not-placeholder-shown:text-sm peer-not-placeholder-shown:text-primary duration-150 peer-not-placeholder-shown:peer-invalid:text-red-500"
-        htmlFor="address"
-      >
-        {text}
-      </label>
-    </div>
+    </label>
   );
 }
