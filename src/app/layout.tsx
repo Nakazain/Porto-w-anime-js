@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="has-[dialog[open]]:overflow-hidden">
+    <html lang="en" className="[scrollbar-gutter:stable] has-[dialog[open]]:overflow-hidden">
       <body
         className={`antialiased bg-neutral-950 text-gray-100`}
       >

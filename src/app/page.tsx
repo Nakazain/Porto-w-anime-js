@@ -44,7 +44,7 @@ export default function App() {
     nama: string,
     email: string,
     message: string,
-    button: HTMLButtonElement
+    button: HTMLButtonElement,
   ) {
     const loader = document.querySelector(".loader");
     const formCont = document.querySelector(".form-cont");
@@ -76,7 +76,7 @@ export default function App() {
       console.error("Error:", error);
       showToast(
         `An error occurred while sending the message. Please try again. Error: ${error}.`,
-        "error"
+        "error",
       );
     } finally {
       formCont?.classList.remove("invisible");
@@ -106,7 +106,7 @@ export default function App() {
           onLoop(self) {
             self.refresh();
           },
-        })
+        }),
       );
 
       const fadeUp = document.querySelectorAll(".fade-up");
@@ -120,7 +120,7 @@ export default function App() {
             leave: "top+=80% bottom",
             sync: 0.5,
           }),
-        })
+        }),
       );
 
       const card = document.querySelectorAll(".card");
@@ -135,7 +135,7 @@ export default function App() {
             leave: "top+=80% 30%",
             sync: 0.9,
           }),
-        })
+        }),
       );
 
       const fadeUpForm = document.querySelectorAll(".fade-up-form");
@@ -149,7 +149,7 @@ export default function App() {
             leave: "top+=90% 10%",
             sync: 0.5,
           }),
-        })
+        }),
       );
 
       setTimeout(() => {
@@ -162,7 +162,7 @@ export default function App() {
             leave: "top+=90% 10%",
             sync: 0.5,
           }),
-        })
+        });
       }, 100);
 
       animate(".fade", {
@@ -203,14 +203,20 @@ export default function App() {
     <>
       <div ref={root} className="flex scroll-container ">
         <div className="fixed top-0 z-50 w-full lg:w-auto">
-          <div style={{ translate: "-150%" }} className="nav flex px-5 py-4 bg-neutral-950 lg:p-0 lg:mt-6 lg:mx-10 lg:bg-transparent">
+          <div
+            style={{ translate: "-150%" }}
+            className="nav flex px-5 py-4 bg-neutral-950 lg:p-0 lg:mt-6 lg:mx-10 lg:bg-transparent"
+          >
             <p className="text-2xl font-bold">Nakazain.</p>
           </div>
         </div>
         <div className="flex items-center min-h-screen justify-center mx-5 lg:mx-10">
           <div className="lg:ml-6 flex-1">
             <div className="ans opacity-0">
-              <h1 id="name" className="text-4xl sm:text-6xl font-bold text-white">
+              <h1
+                id="name"
+                className="text-4xl sm:text-6xl font-bold text-white"
+              >
                 Hi 👋 I&apos;m Zen
               </h1>
               <h2 className="mt-4 flex flex-col sm:flex-row sm:gap-2 text-3xl sm:text-4xl font-bold text-gray-200">
@@ -218,7 +224,10 @@ export default function App() {
                 <Scramble />
               </h2>
             </div>
-            <h2 id="ket" className="mt-4 text-base sm:text-xl text-gray-400 opacity-0">
+            <h2
+              id="ket"
+              className="mt-4 text-base sm:text-xl text-gray-400 opacity-0"
+            >
               I&apos;m passionate about digital and technology, from graphic
               design and video editing to building websites from scratch. I
               absolutely love learning new things and experimenting to produce
@@ -273,8 +282,10 @@ export default function App() {
               <Card
                 title="Design Project"
                 imageUrl="/design.jpg"
-                description="A collection of graphic designs that I have made"
+                description="A collection of graphic designs that I have made, don't ask me what is this"
                 className="h-full"
+                instagram="https://www.instagram.com/nakazwn/"
+                weblink="https://www.instagram.com/nakazwn/"
               />
             </PageLink>
           </div>
