@@ -245,7 +245,7 @@ export default function App() {
         </div>
       </div>
       <div className="flex prjk-contaier justify-center items-center min-h-screen px-5">
-        <div>
+        <div className="w-full">
           <div className="my-6">
             <h3
               className="fade-up text-3xl text-center font-bold"
@@ -260,7 +260,7 @@ export default function App() {
               Several projects that I have created
             </p>
           </div>
-          <div className="flex flex-col md:flex-row items-center md:items-stretch justify-center gap-4">
+          <div className="grid md:grid-cols-2 justify-items-center gap-4 max-w-[49rem] mx-auto">
             <Card
               title="Waifu Src"
               description="Bored with your same old waifu, just find a new wife with Waifu Src"
