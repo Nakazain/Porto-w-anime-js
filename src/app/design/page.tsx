@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs";
 import Image from "next/image";
-import Link from "next/link";
+import { PageLink } from "../component/pageTransition";
 
 export const metadata = { title: "Design Project | Nakazain" };
 
@@ -12,9 +12,9 @@ export default function DesignPage() {
 
   return (
     <main className="min-h-screen max-w-6xl mx-auto px-5 py-10">
-      <Link href="/" className="text-neutral-400 hover:underline">
+      <PageLink href="/" className="text-neutral-400 hover:underline">
         &larr; Back
-      </Link>
+      </PageLink>
       <h1 className="my-6 text-3xl text-center font-bold">Design Project</h1>
       {images.length ? (
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-4">

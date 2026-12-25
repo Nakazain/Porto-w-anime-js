@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ToastProvider } from "./context/ToastProvider";
+import { Curtain } from "./component/pageTransition";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default function RootLayout({
           <ToastProvider>
         {children}
           </ToastProvider>
+          <Curtain />
       </body>
     </html>
   );

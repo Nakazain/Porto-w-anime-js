@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import Link from "next/link";
 import { animate, createScope, onScroll, utils } from "animejs";
 import { useTextAnimation } from "./hooks/useTextAnimation";
 import Shape from "./component/shape";
@@ -13,6 +12,7 @@ import Loader from "./component/loader";
 import { useToast } from "./hooks/useToast";
 import Scramble from "./component/scramble";
 import ContactCard from "./component/contact";
+import { PageLink } from "./component/pageTransition";
 
 export default function App() {
   const scope = useRef<ReturnType<typeof createScope> | null>(null);
@@ -269,13 +269,13 @@ export default function App() {
               weblink="waifu-src.vercel.app"
               github="https://github.com/Nakazain/WaifuSrc"
             />
-            <Link href="/design" className="w-full max-w-96">
+            <PageLink href="/design" className="w-full max-w-96">
               <Card
                 title="Design Project"
                 description="A collection of graphic designs that I have made"
                 className="h-full"
               />
-            </Link>
+            </PageLink>
           </div>
         </div>
       </div>
