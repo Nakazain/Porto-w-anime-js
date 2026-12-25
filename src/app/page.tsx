@@ -49,7 +49,7 @@ export default function App() {
     const loader = document.querySelector(".loader");
     const formCont = document.querySelector(".form-cont");
     button.disabled = true;
-    formCont?.classList.add("hidden");
+    formCont?.classList.add("invisible");
     loader?.classList.remove("hidden");
 
     const data = {
@@ -79,7 +79,7 @@ export default function App() {
         "error"
       );
     } finally {
-      formCont?.classList.remove("hidden");
+      formCont?.classList.remove("invisible");
       loader?.classList.add("hidden");
       button.disabled = false;
     }
@@ -279,12 +279,12 @@ export default function App() {
           </div>
         </div>
       </div>
-      <div className="flex form-cont justify-center gap-8 items-center min-h-screen px-5 pt-16 pb-32 lg:pb-16">
+      <div className="flex justify-center gap-8 items-center min-h-screen px-5 pt-16 pb-32 lg:pb-16">
         <div className="flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-16 lg:gap-8 w-full max-w-6xl">
           <ContactCard />
           <div className="flex justify-center items-center w-full max-w-2xl">
             <form
-              className="w-full"
+              className="relative w-full"
               onSubmit={(e) => {
                 e.preventDefault();
                 const nativeEvent = e.nativeEvent as SubmitEvent & {
@@ -294,10 +294,10 @@ export default function App() {
                 submit(nama, email, message, button);
               }}
             >
-              <div className="loader hidden">
+              <div className="loader hidden absolute inset-0 content-center">
                 <Loader />
               </div>
-              <div className="flex justify-center items-center flex-col gap-4">
+              <div className="form-cont flex justify-center items-center flex-col gap-4">
                 <h4
                   className="fade-up-form text-3xl font-bold text-center mb-4"
                   style={{ opacity: "0%", translate: "0 100px" }}
