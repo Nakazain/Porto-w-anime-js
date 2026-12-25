@@ -21,7 +21,7 @@ export default function Input({
         <textarea
           placeholder=" "
           required
-          className="peer w-2xl min-h-24 bg-transparent outline-none px-4 py-2 text-base rounded-lg border border-primary focus:shadow-md"
+          className="peer w-full min-h-24 bg-transparent outline-none px-4 py-2 text-base rounded-lg border border-primary focus:shadow-md"
           id="address"
           onChange={(e) => onChange(e.target.value)}
         />
@@ -29,7 +29,7 @@ export default function Input({
         <input
           placeholder=" "
           required
-          className="peer w-2xl h-12 bg-transparent outline-none px-4 text-base rounded-lg border border-primary focus:shadow-md"
+          className="peer w-full h-12 bg-transparent outline-none px-4 text-base rounded-lg border border-primary focus:shadow-md"
           id="address"
           type={type}
           onChange={(e) => onChange(e.target.value)}
