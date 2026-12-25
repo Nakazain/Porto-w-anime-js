@@ -302,7 +302,7 @@ export default function App() {
           <div className="grid md:grid-cols-2 justify-items-center gap-4 max-w-[49rem] mx-auto">
             <Card
               title="Waifu Src"
-              description="Find a new wife with Waifu Src"
+              description="Bored with your same old waifu, just find a new wife (idk its just stupid app)"
               imageUrl="/waifusrc.png"
               placeholder="Waifu finding app image"
               weblink="waifu-src.vercel.app"
@@ -312,7 +312,7 @@ export default function App() {
               title="Design Project"
               href="/design"
               imageUrl="/design.jpg"
-              description="A collection of graphic designs that I have made"
+              description="A collection of graphic designs that I have made, click to see more"
               className="h-full"
               instagram="https://www.instagram.com/nakazwn/"
               weblink="www.instagram.com/nakazwn/"
