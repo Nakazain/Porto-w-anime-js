@@ -24,7 +24,7 @@ export function Curtain() {
     <div
       id="curtain"
       aria-hidden="true"
-      className="fixed inset-0 z-[60] bg-gradient-to-r from-primary via-accent to-secondary motion-reduce:hidden"
+      className="fixed inset-0 z-[60] bg-primary motion-reduce:hidden"
       style={{ transform: "translateY(-100%)" }}
     />
   );

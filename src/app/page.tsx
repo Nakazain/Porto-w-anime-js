@@ -272,6 +272,7 @@ export default function App() {
             <PageLink href="/design" className="w-full max-w-96">
               <Card
                 title="Design Project"
+                imageUrl="/design.jpg"
                 description="A collection of graphic designs that I have made"
                 className="h-full"
               />

@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs";
-import Image from "next/image";
 import { PageLink } from "../component/pageTransition";
+import ZoomImage from "../component/zoomImage";
 
 export const metadata = { title: "Design Project | Nakazain" };
 
@@ -19,12 +19,9 @@ export default function DesignPage() {
       {images.length ? (
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-4">
           {images.map((file) => (
-            <Image
+            <ZoomImage
               key={file}
-              className="mb-4 w-full h-auto rounded-xl"
               src={`/design/${encodeURIComponent(file)}`}
-              width={800}
-              height={800}
               alt={file.replace(/\.\w+$/, "").replace(/[-_]+/g, " ")}
             />
           ))}

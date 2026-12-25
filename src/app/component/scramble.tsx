@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect } from "react";
 import { animate, stagger, utils } from "animejs";
 import { wrapWords } from "../hooks/useWrapWords";
 
@@ -17,9 +17,6 @@ export default function Scramble() {
     "Anime Lover",
   ];
 
-  const mounted = useRef(true);
-  const started = useRef(false);
-
   // helper promisify animate
   function animatePromise(targets: object, params: object) {
     return new Promise<void>((resolve) => {
@@ -33,18 +30,14 @@ export default function Scramble() {
   }
 
 useLayoutEffect(() => {
-    // Prevent multiple inits
-    if (started.current) return;
-    started.current = true;
-    mounted.current = true;
-    
+    let mounted = true;
     let idx = 0;
 
     async function loop() {
       const el = (utils.$(selector)[0] || null) as HTMLElement | null;
       if (!el) return;
 
-      while (mounted.current) {
+      while (mounted) {
 
         el.textContent = roles[idx];
         wrapWords(el, "word", "char");
@@ -79,6 +72,7 @@ useLayoutEffect(() => {
         
         // Hold
         await new Promise((r) => setTimeout(r, hold));
+        if (!mounted) return;
         
         // Animate dot again
         if (dotSelector) {
@@ -106,7 +100,7 @@ useLayoutEffect(() => {
     loop();
 
     return () => {
-      mounted.current = false;
+      mounted = false;
     };
   }, []);
 

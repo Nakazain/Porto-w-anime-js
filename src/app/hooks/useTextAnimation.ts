@@ -41,8 +41,9 @@ export function useTextAnimation({
       }
     }
 
-    elements.forEach((el) => {
-      const { chars } = text.split(el as HTMLElement, { chars: true });
+    const splitters = elements.map((el) => {
+      const splitter = text.split(el as HTMLElement, { chars: true });
+      const { chars } = splitter;
 
       // Fade in left effect
       if (effect === "fadeInLeft") {
@@ -91,6 +92,10 @@ export function useTextAnimation({
           },
         });
       }
+
+      return splitter;
     });
+
+    return () => splitters.forEach((splitter) => splitter.revert());
   }, [selectors, effect, staggerDelay, dur, waitUntil]);
 }
