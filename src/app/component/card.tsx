@@ -2,9 +2,9 @@ import Image from "next/image";
 type CardProps = {
   title: string;
   description: string;
-  imageUrl: string;
-  github: string;
-  placeholder: string;
+  imageUrl?: string;
+  github?: string;
+  placeholder?: string;
   className?: string;
   weblink?: string;
 };
@@ -19,17 +19,21 @@ export default function Card({
 }: CardProps) {
   return (
     <div
-      className={`card relative bg-neutral-900/50 border-2 border-primary/50 w-96 p-4 z-10 duration-100 rounded-2xl hover:scale-[1.02] overflow-hidden ${className}`}
+      className={`card relative bg-neutral-900/50 border-2 border-primary/50 w-full max-w-96 p-4 z-10 duration-100 rounded-2xl hover:scale-[1.02] overflow-hidden ${className}`}
       style={{ opacity: "0%", translate: "0 100px" }}
     >
       <div>
-        <Image
-          className="h-48 w-full object-cover rounded-xl border"
-          src={imageUrl}
-          width={1280}
-          height={720}
-          alt={placeholder}
-        />
+        {imageUrl ? (
+          <Image
+            className="h-48 w-full object-cover rounded-xl border"
+            src={imageUrl}
+            width={1280}
+            height={720}
+            alt={placeholder ?? ""}
+          />
+        ) : (
+          <div className="h-48 rounded-xl border bg-gradient-to-r from-primary via-accent to-secondary" />
+        )}
       </div>
       <div className="my-4">
         <p className="text-xl font-bold mb-2 text-center">{title}</p>
@@ -52,6 +56,7 @@ export default function Card({
             <a target="_blank" rel="noopener noreferrer" href={`https://${weblink}`}>{weblink}</a>
           </div>
         ) : null}
+        {github ? (
         <div className="flex justify-center gap-1 items-center cursor-pointer">
           <a target="_blank" rel="noopener noreferrer" href={github}>
           <svg
@@ -66,6 +71,7 @@ export default function Card({
             />
           </svg></a>
         </div>
+        ) : null}
       </div>
     </div>
   );

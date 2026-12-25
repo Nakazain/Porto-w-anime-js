@@ -21,7 +21,7 @@ export default function ContactCard() {
               </div>
               <a
                 href="mailto:naufalkaruniawanzain@gmail.com"
-                className="block text-white hover:text-accent transition-colors duration-200"
+                className="block break-words text-white hover:text-accent transition-colors duration-200"
               >
                 naufalkaruniawanzain@gmail.com
               </a>

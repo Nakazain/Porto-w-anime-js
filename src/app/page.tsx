@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import Link from "next/link";
 import { animate, createScope, onScroll, utils } from "animejs";
 import { useTextAnimation } from "./hooks/useTextAnimation";
 import Shape from "./component/shape";
@@ -189,32 +190,35 @@ export default function App() {
           cardScroll.forEach((a) => a.pause());
           fadeUpScrollForm.forEach((a) => a.pause());
           fadeUpScroll.forEach((a) => a.pause());
-          scope.current.revert();
         }
       };
     });
+
+    return () => {
+      scope.current?.revert();
+    };
   }, []);
 
   return (
     <>
       <div ref={root} className="flex scroll-container ">
-        <div className="fixed top-0 z-50">
-          <div style={{ translate: "-150%" }} className="nav flex mt-6 mx-10">
+        <div className="fixed top-0 z-50 w-full lg:w-auto">
+          <div style={{ translate: "-150%" }} className="nav flex px-5 py-4 bg-neutral-950 lg:p-0 lg:mt-6 lg:mx-10 lg:bg-transparent">
             <p className="text-2xl font-bold">Nakazain.</p>
           </div>
         </div>
-        <div className="flex items-center min-h-screen justify-center mx-10">
-          <div className="ml-6 flex-1">
+        <div className="flex items-center min-h-screen justify-center mx-5 lg:mx-10">
+          <div className="lg:ml-6 flex-1">
             <div className="ans opacity-0">
-              <h1 id="name" className="text-6xl font-bold text-white">
+              <h1 id="name" className="text-4xl sm:text-6xl font-bold text-white">
                 Hi 👋 I&apos;m Zen
               </h1>
-              <h2 className="mt-4 flex gap-2 text-4xl font-bold text-gray-200">
+              <h2 className="mt-4 flex flex-col sm:flex-row sm:gap-2 text-3xl sm:text-4xl font-bold text-gray-200">
                 <span>I&apos;m a</span>
                 <Scramble />
               </h2>
             </div>
-            <h2 id="ket" className="mt-4 text-xl text-gray-400 opacity-0">
+            <h2 id="ket" className="mt-4 text-base sm:text-xl text-gray-400 opacity-0">
               I&apos;m passionate about digital and technology, from graphic
               design and video editing to building websites from scratch. I
               absolutely love learning new things and experimenting to produce
@@ -228,7 +232,7 @@ export default function App() {
             </div>
           </div>
           <div
-            className="shape-container relative h-full flex-1"
+            className="shape-container hidden lg:block relative h-full flex-1"
             style={{ opacity: "0%" }}
           >
             <Shape type="circle" />
@@ -240,7 +244,7 @@ export default function App() {
           </div>
         </div>
       </div>
-      <div className="flex prjk-contaier justify-center items-center min-h-screen">
+      <div className="flex prjk-contaier justify-center items-center min-h-screen px-5">
         <div>
           <div className="my-6">
             <h3
@@ -256,7 +260,7 @@ export default function App() {
               Several projects that I have created
             </p>
           </div>
-          <div className="flex justify-center gap-4">
+          <div className="flex flex-col md:flex-row items-center md:items-stretch justify-center gap-4">
             <Card
               title="Waifu Src"
               description="Bored with your same old waifu, just find a new wife with Waifu Src"
@@ -265,14 +269,22 @@ export default function App() {
               weblink="waifu-src.vercel.app"
               github="https://github.com/Nakazain/WaifuSrc"
             />
+            <Link href="/design" className="w-full max-w-96">
+              <Card
+                title="Design Project"
+                description="A collection of graphic designs that I have made"
+                className="h-full"
+              />
+            </Link>
           </div>
         </div>
       </div>
-      <div className="flex form-cont justify-center min-w-6xl gap-8 items-center min-h-screen">
-        <div className="flex justify-center gap-8">
+      <div className="flex form-cont justify-center gap-8 items-center min-h-screen px-5 pt-16 pb-32 lg:pb-16">
+        <div className="flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-16 lg:gap-8 w-full max-w-6xl">
           <ContactCard />
-          <div className="flex justify-center items-center">
+          <div className="flex justify-center items-center w-full max-w-2xl">
             <form
+              className="w-full"
               onSubmit={(e) => {
                 e.preventDefault();
                 const nativeEvent = e.nativeEvent as SubmitEvent & {
