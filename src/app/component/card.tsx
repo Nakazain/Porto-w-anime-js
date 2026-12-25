@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { PageLink } from "./pageTransition";
 type CardProps = {
   title: string;
   description: string;
@@ -8,6 +9,7 @@ type CardProps = {
   className?: string;
   weblink?: string;
   instagram?: string;
+  href?: string;
 };
 export default function Card({
   title,
@@ -18,6 +20,7 @@ export default function Card({
   className,
   weblink,
   instagram,
+  href,
 }: CardProps) {
   return (
     <div
@@ -38,10 +41,19 @@ export default function Card({
         )}
       </div>
       <div className="my-4">
-        <p className="text-xl font-bold mb-2 text-center">{title}</p>
+        <p className="text-xl font-bold mb-2 text-center">
+          {href ? (
+            // Stretched over the card: wrapping the card would nest its other links.
+            <PageLink href={href} className="after:absolute after:inset-0">
+              {title}
+            </PageLink>
+          ) : (
+            title
+          )}
+        </p>
         <p>{description}</p>
       </div>
-      <div className="flex justify-between w-full text-neutral-400">
+      <div className="flex justify-between w-full text-neutral-400 *:relative *:z-10">
         {weblink ? (
           <div className="flex justify-center gap-1.5 items-center cursor-pointer hover:underline">
             <svg

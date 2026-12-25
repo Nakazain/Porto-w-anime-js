@@ -12,7 +12,6 @@ import Loader from "./component/loader";
 import { useToast } from "./hooks/useToast";
 import Scramble from "./component/scramble";
 import ContactCard from "./component/contact";
-import { PageLink } from "./component/pageTransition";
 
 export default function App() {
   const scope = useRef<ReturnType<typeof createScope> | null>(null);
@@ -272,22 +271,21 @@ export default function App() {
           <div className="grid md:grid-cols-2 justify-items-center gap-4 max-w-[49rem] mx-auto">
             <Card
               title="Waifu Src"
-              description="Bored with your same old waifu, just find a new wife with Waifu Src"
+              description="Find a new wife with Waifu Src"
               imageUrl="/waifusrc.png"
               placeholder="Waifu finding app image"
               weblink="waifu-src.vercel.app"
               github="https://github.com/Nakazain/WaifuSrc"
             />
-            <PageLink href="/design" className="w-full max-w-96">
-              <Card
-                title="Design Project"
-                imageUrl="/design.jpg"
-                description="A collection of graphic designs that I have made, don't ask me what is this"
-                className="h-full"
-                instagram="https://www.instagram.com/nakazwn/"
-                weblink="https://www.instagram.com/nakazwn/"
-              />
-            </PageLink>
+            <Card
+              title="Design Project"
+              href="/design"
+              imageUrl="/design.jpg"
+              description="A collection of graphic designs that I have made"
+              className="h-full"
+              instagram="https://www.instagram.com/nakazwn/"
+              weblink="www.instagram.com/nakazwn/"
+            />
           </div>
         </div>
       </div>
